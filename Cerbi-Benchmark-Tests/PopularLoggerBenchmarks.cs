@@ -3,7 +3,6 @@ using BenchmarkDotNet.Running;
 using CerbiStream.Logging;
 using CerbiStream.Configuration;
 using log4net;
-using log4net.Config;
 using log4net.Repository;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -16,7 +15,6 @@ using System.Text;
 using System.Security.Cryptography;
 using ILogger = Microsoft.Extensions.Logging.ILogger;
 using Log4NetManager = log4net.LogManager;
-using NLogManager = NLog.LogManager;
 using SerilogLogger = Serilog.ILogger;
 using System.IO;
 using Serilog.Sinks.Async;
@@ -72,7 +70,11 @@ namespace CerbiBenchmark
         {
             Console.WriteLine(">>> Setup initialized.");
 
-            _msLoggerPlain = BuildLogger(s => s.AddLogging(b => b.AddConsole()));
+            _msLoggerPlain = BuildLogger(s => s.AddLogging(b =>
+            {
+                b.ClearProviders();
+                b.AddProvider(new NoopLoggerProvider());
+            }));
             _msLoggerEncrypted = _msLoggerPlain;
 
             _serilogPlain = BuildLogger(s =>
@@ -92,16 +94,20 @@ namespace CerbiBenchmark
 
             _nlogPlain = BuildLogger(s =>
             {
-                var _ = NLogManager.Setup().LoadConfigurationFromFile("nlog.config").GetCurrentClassLogger();
-                s.AddLogging(b => b.AddNLog());
+                s.AddLogging(b => b.AddNLog(new NLog.Config.LoggingConfiguration()));
             });
             _nlogEncrypted = _nlogPlain;
 
             _log4netPlain = BuildLogger(s =>
             {
-                ILoggerRepository repo = Log4NetManager.CreateRepository(Assembly.GetEntryAssembly(), typeof(log4net.Repository.Hierarchy.Hierarchy));
-                XmlConfigurator.Configure(repo, new FileInfo("log4net.config"));
-                s.AddLogging(b => b.AddLog4Net("log4net.config"));
+                var hierarchy = (log4net.Repository.Hierarchy.Hierarchy)Log4NetManager.CreateRepository(
+                    Assembly.GetEntryAssembly(), typeof(log4net.Repository.Hierarchy.Hierarchy));
+                var memAppender = new log4net.Appender.MemoryAppender();
+                memAppender.ActivateOptions();
+                hierarchy.Root.AddAppender(memAppender);
+                hierarchy.Root.Level = log4net.Core.Level.Info;
+                hierarchy.Configured = true;
+                s.AddLogging(b => b.AddLog4Net());
             });
             _log4netEncrypted = _log4netPlain;
 
@@ -285,13 +291,6 @@ namespace CerbiBenchmark
         {
             var services = new ServiceCollection();
             configure(services);
-
-            // Replace any configured providers with a No-op provider to avoid I/O and match in-memory/null sink behavior
-            services.AddLogging(b =>
-            {
-                b.ClearProviders();
-                b.AddProvider(new NoopLoggerProvider());
-            });
 
             return services.BuildServiceProvider()
                 .GetRequiredService<ILoggerFactory>()
