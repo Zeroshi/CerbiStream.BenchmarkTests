@@ -1,5 +1,4 @@
-﻿using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Running;
+using BenchmarkDotNet.Attributes;
 using CerbiStream.Logging;
 using CerbiStream.Configuration;
 using log4net;
@@ -391,6 +390,7 @@ namespace CerbiBenchmark
         }
 
         [Benchmark(Baseline = true)]
+        [BenchmarkCategory("Baseline", "NoCerbi")]
         public void MS_Log_Plain() => _msLoggerPlain.LogInformation("MS Logger: Logging at {time}", DateTime.UtcNow);
 
         [Benchmark]
@@ -447,6 +447,7 @@ namespace CerbiBenchmark
         // --- New Cerbi toggle benchmarks ---
 
         [Benchmark]
+        [BenchmarkCategory("CerbiStream", "GovernanceDisabled")]
         public void Cerbi_Minimal() => _cerbi_minimal.LogInformation("Cerbi Minimal: Logging at {time}", DateTime.UtcNow);
 
         [Benchmark]
@@ -459,9 +460,21 @@ namespace CerbiBenchmark
         public void Cerbi_Minimal_Async() => _cerbi_minimal_async.LogInformation("Cerbi Minimal+Async: Logging at {time}", DateTime.UtcNow);
 
         // --- Governance simulation scenarios ---
+        [Benchmark]
+        [BenchmarkCategory("Governance", "NoViolation")]
+        public void Cerbi_Governance_NoViolation()
+        {
+            const string msg = "User completed operation without sensitive data";
+            if (!ContainsPII(msg))
+            {
+                _cerbiPlain.LogInformation("{msg}", msg);
+            }
+        }
+
 
         // Redact simple PII in a single string then log
         [Benchmark]
+        [BenchmarkCategory("Governance", "Violation")]
         public void Cerbi_Governance_Redact_Simple()
         {
             var msg = $"User email={_piiEmail} cc={_piiCc} ssn={_piiSsn} note={_piiNoteBig}";
@@ -471,6 +484,7 @@ namespace CerbiBenchmark
 
         // Validate presence of PII without redacting; drop or log accordingly
         [Benchmark]
+        [BenchmarkCategory("Governance", "Violation")]
         public void Cerbi_Governance_ValidateOnly()
         {
             var msg = $"email={_piiEmail} cc={_piiCc} note={_piiNoteBig}";
@@ -600,6 +614,7 @@ namespace CerbiBenchmark
 
         // Benchmarks using governance JSON
         [Benchmark]
+        [BenchmarkCategory("GovernanceJson", "Violation")]
         public void Cerbi_GovernanceJson_Redact_Simple()
         {
             var msg = $"User email={_piiEmail} cc={_piiCc} ssn={_piiSsn} note={_piiNoteBig}";
@@ -739,6 +754,7 @@ namespace CerbiBenchmark
         // This benchmark shows runtime cost is ZERO when using analyzers
         // Competitors: No Roslyn analyzer for logging governance
         [Benchmark]
+        [BenchmarkCategory("Governance", "NoViolation", "Relaxed")]
         public void Cerbi_Feature_DesignTimeGovernance_RuntimeCost()
         {
             // With Roslyn analyzers, unsafe logging is blocked at compile time

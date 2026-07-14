@@ -1,12 +1,12 @@
 ﻿using BenchmarkDotNet.Running;
+using System.Reflection;
 
 public class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine(">>> Running updated PopularLoggerBenchmarks (subset for quick validation)...");
+        Console.WriteLine(">>> Running PopularLoggerBenchmarks. PR smoke runs prove discovery/execution only; full performance numbers require the dedicated full benchmark run.");
 
-        // For quicker iteration you can filter benchmarks via BenchmarkSwitcher or regex; left simple here
-        BenchmarkRunner.Run<CerbiBenchmark.PopularLoggerBenchmarks>();
+        BenchmarkSwitcher.FromAssembly(Assembly.GetExecutingAssembly()).Run(args);
     }
 }
