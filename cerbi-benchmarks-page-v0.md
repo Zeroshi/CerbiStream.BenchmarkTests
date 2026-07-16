@@ -7,6 +7,18 @@ A comprehensive benchmarks page for cerbi.io showcasing CerbiStream performance 
 
 ---
 
+## Benchmark Execution Policy
+
+These benchmark commands intentionally separate full performance runs from pull request smoke validation:
+
+- Running `dotnet run --project Cerbi-Benchmark-Tests/Cerbi-Benchmark-Tests.csproj --configuration Release` with no BenchmarkDotNet arguments executes the complete `PopularLoggerBenchmarks` suite. This preserves existing non-interactive full-run scripts and reproduction commands.
+- Passing BenchmarkDotNet CLI arguments, such as `--filter`, runs only the selected benchmark set requested by the caller. Use this for targeted diagnostics and benchmark discovery checks.
+- Pull request CI uses an explicit filtered Dry job for `MS_Log_Plain` only. It proves restore, Release build, benchmark discovery, execution, and artifact generation without running the full long suite on every PR.
+- PR smoke results must not be published as performance claims or copied into the website metrics. Dry smoke output is validation evidence only.
+- Official published numbers require a dedicated full benchmark run with the complete suite, stable hardware/runtime conditions, and archived BenchmarkDotNet results.
+
+---
+
 ## Hero Section
 
 ### Headline

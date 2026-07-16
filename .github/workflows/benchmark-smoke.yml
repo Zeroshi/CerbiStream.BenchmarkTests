@@ -1,0 +1,46 @@
+name: Benchmark smoke
+
+on:
+  pull_request:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+jobs:
+  benchmark-smoke:
+    name: Restore, build, and smoke benchmarks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore
+        run: dotnet restore Cerbi-Benchmark-Tests.sln
+
+      - name: Build Release
+        run: dotnet build Cerbi-Benchmark-Tests.sln --configuration Release --no-restore
+
+      - name: BenchmarkDotNet smoke run
+        run: >-
+          dotnet run --project Cerbi-Benchmark-Tests/Cerbi-Benchmark-Tests.csproj
+          --configuration Release --no-restore --no-build --
+          --filter '*MS_Log_Plain*'
+          --job Dry
+          --artifacts ./BenchmarkDotNet.Artifacts
+
+      - name: Upload smoke benchmark artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-smoke-results
+          path: BenchmarkDotNet.Artifacts/**
+          if-no-files-found: warn
+
+      - name: Full benchmark note
+        run: echo "Smoke results prove benchmark discovery/execution only; full performance numbers require the dedicated full benchmark run."

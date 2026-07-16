@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 <PropertyGroup>
 <OutputType>Exe</OutputType>
@@ -15,9 +15,9 @@
 <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
 		
 <!-- CerbiStream ecosystem (latest) -->
-<PackageReference Include="CerbiStream" Version="1.1.88" />
-<PackageReference Include="Cerbi.Governance.Runtime" Version="1.1.10" />
-<PackageReference Include="Cerbi.Governance.Core" Version="1.0.15" />
+<PackageReference Include="CerbiStream" Version="2.0.6" />
+<PackageReference Include="Cerbi.Governance.Runtime" Version="2.0.43" />
+<PackageReference Include="Cerbi.Governance.Core" Version="2.2.37" />
 		
 <!-- Competing loggers (latest stable) -->
 <PackageReference Include="log4net" Version="3.2.0" />
@@ -35,6 +35,9 @@
 
 	<ItemGroup>
 		<None Update="log4net.config">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="governance.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 		<None Update="nlog.config">
