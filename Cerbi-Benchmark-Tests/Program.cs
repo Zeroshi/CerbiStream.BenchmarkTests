@@ -5,8 +5,14 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine(">>> Running PopularLoggerBenchmarks. PR smoke runs prove discovery/execution only; full performance numbers require the dedicated full benchmark run.");
+        if (args is null || args.Length == 0)
+        {
+            Console.WriteLine("Running the complete PopularLoggerBenchmarks suite.");
+            BenchmarkRunner.Run<CerbiBenchmark.PopularLoggerBenchmarks>();
+            return;
+        }
 
+        Console.WriteLine("Running the requested filtered benchmark selection.");
         BenchmarkSwitcher.FromAssembly(Assembly.GetExecutingAssembly()).Run(args);
     }
 }

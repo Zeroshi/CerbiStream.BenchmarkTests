@@ -29,7 +29,7 @@ jobs:
       - name: BenchmarkDotNet smoke run
         run: >-
           dotnet run --project Cerbi-Benchmark-Tests/Cerbi-Benchmark-Tests.csproj
-          --configuration Release --no-build --
+          --configuration Release --no-restore --no-build --
           --filter '*MS_Log_Plain*'
           --job Dry
           --artifacts ./BenchmarkDotNet.Artifacts
