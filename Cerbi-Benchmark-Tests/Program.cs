@@ -1,18 +1,25 @@
 ﻿using BenchmarkDotNet.Running;
 using System.Reflection;
 
-public class Program
+public static class Program
 {
     public static void Main(string[] args)
     {
-        if (args is null || args.Length == 0)
+        if (args is { Length: > 0 } && string.Equals(args[0], "verify", StringComparison.OrdinalIgnoreCase))
         {
-            Console.WriteLine("Running the complete PopularLoggerBenchmarks suite.");
-            BenchmarkRunner.Run<CerbiBenchmark.PopularLoggerBenchmarks>();
+            CerbiBenchmark.Verify.Run();
             return;
         }
 
-        Console.WriteLine("Running the requested filtered benchmark selection.");
+        // No args => full suite. Any BDN CLI args (filter/exporters/artifacts) go through the switcher.
+        if (args is null || args.Length == 0)
+        {
+            Console.WriteLine("Running the complete RealSinkBenchmarks suite (real providers + real sinks).");
+            BenchmarkRunner.Run<CerbiBenchmark.RealSinkBenchmarks>();
+            return;
+        }
+
+        Console.WriteLine("Running BenchmarkDotNet with the provided CLI arguments.");
         BenchmarkSwitcher.FromAssembly(Assembly.GetExecutingAssembly()).Run(args);
     }
 }

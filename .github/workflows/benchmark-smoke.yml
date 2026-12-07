@@ -30,7 +30,7 @@ jobs:
         run: >-
           dotnet run --project Cerbi-Benchmark-Tests/Cerbi-Benchmark-Tests.csproj
           --configuration Release --no-restore --no-build --
-          --filter '*MS_Log_Plain*'
+          --filter '*S1_MEL_Console*'
           --job Dry
           --artifacts ./BenchmarkDotNet.Artifacts
 
