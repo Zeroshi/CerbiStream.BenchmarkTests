@@ -1,52 +1,55 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-<PropertyGroup>
-<OutputType>Exe</OutputType>
-<TargetFramework>net9.0</TargetFramework>
-<RootNamespace>Cerbi_Benchmark_Tests</RootNamespace>
-<ImplicitUsings>enable</ImplicitUsings>
-<Nullable>enable</Nullable>
-<ServerGarbageCollection>true</ServerGarbageCollection>
-<GarbageCollectionAdaptationMode>0</GarbageCollectionAdaptationMode>
-</PropertyGroup>
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>Cerbi_Benchmark_Tests</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <GarbageCollectionAdaptationMode>0</GarbageCollectionAdaptationMode>
+    <!-- Pin Cerbi packages here. Override CerbiStreamPackageVersion on the CLI if needed. -->
+    <CerbiStreamPackageVersion Condition="'$(CerbiStreamPackageVersion)' == ''">2.0.127</CerbiStreamPackageVersion>
+    <CerbiGovernanceRuntimePackageVersion Condition="'$(CerbiGovernanceRuntimePackageVersion)' == ''">2.0.43</CerbiGovernanceRuntimePackageVersion>
+    <CerbiGovernanceCorePackageVersion Condition="'$(CerbiGovernanceCorePackageVersion)' == ''">2.2.37</CerbiGovernanceCorePackageVersion>
+    <!-- Point at a local CerbiStream project to skip NuGet, e.g.:
+         dotnet build -p:CerbiStreamProjectPath=/path/to/Cerbi-CerbiStream/CerbiStream/CerbiStream.csproj -->
+    <CerbiStreamProjectPath Condition="'$(CerbiStreamProjectPath)' == ''"></CerbiStreamProjectPath>
+  </PropertyGroup>
 
-<ItemGroup>
-<!-- Benchmarking framework -->
-<PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
-		
-<!-- CerbiStream ecosystem (latest) -->
-<PackageReference Include="CerbiStream" Version="2.0.6" />
-<PackageReference Include="Cerbi.Governance.Runtime" Version="2.0.43" />
-<PackageReference Include="Cerbi.Governance.Core" Version="2.2.37" />
-		
-<!-- Competing loggers (latest stable) -->
-<PackageReference Include="log4net" Version="3.2.0" />
-<PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.10" />
-<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.10" />
-<PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="8.0.0" />
-<PackageReference Include="NLog" Version="6.0.7" />
-<PackageReference Include="NLog.Extensions.Logging" Version="6.1.0" />
-<PackageReference Include="Serilog" Version="4.3.0" />
-<PackageReference Include="Serilog.Extensions.Logging" Version="9.0.2" />
-<PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
-<PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
-<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
-</ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
 
-	<ItemGroup>
-		<None Update="log4net.config">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-		<None Update="governance.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-		<None Update="nlog.config">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-	</ItemGroup>
+    <PackageReference Include="Cerbi.Governance.Runtime" Version="$(CerbiGovernanceRuntimePackageVersion)" />
+    <PackageReference Include="Cerbi.Governance.Core" Version="$(CerbiGovernanceCorePackageVersion)" />
 
-	<ItemGroup>
-		<Folder Include="Charts\" />
-	</ItemGroup>
+    <PackageReference Include="log4net" Version="3.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.10" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.10" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.10" />
+    <PackageReference Include="NLog" Version="6.0.7" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="6.1.0" />
+    <PackageReference Include="Serilog" Version="4.3.0" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="9.0.2" />
+    <PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+  </ItemGroup>
+
+  <!-- Default: published CerbiStream from NuGet (exact version, no floating). -->
+  <ItemGroup Condition="'$(CerbiStreamProjectPath)' == ''">
+    <PackageReference Include="CerbiStream" Version="$(CerbiStreamPackageVersion)" />
+  </ItemGroup>
+
+  <!-- Optional: local CerbiStream build for pre-release / 2.1.0 work. -->
+  <ItemGroup Condition="'$(CerbiStreamProjectPath)' != ''">
+    <ProjectReference Include="$(CerbiStreamProjectPath)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="governance.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 
 </Project>

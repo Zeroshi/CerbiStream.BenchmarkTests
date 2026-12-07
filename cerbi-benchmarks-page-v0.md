@@ -1,7 +1,9 @@
 # CerbiStream Benchmarks Page - Design Spec for v0
 
+> **Status (2026-12):** The marketing numbers in the sections below (parity ~66 ns, 4x encryption, 8x PII, zero-overhead governance) came from an **invalid** suite that replaced every logger with a disabled no-op provider. **Do not ship this page as written.** Rebuild copy and charts from the real-sink suite in `Cerbi-Benchmark-Tests/RealSinkBenchmarks.cs` and the checked-in reports under `Cerbi-Benchmark-Tests/results/`. See the repository README for methodology and honest caveats.
+
 ## Page Overview
-A comprehensive benchmarks page for cerbi.io showcasing CerbiStream performance vs Serilog, NLog, log4net, and Microsoft.Extensions.Logging. The page should be modern, data-driven, and highlight CerbiStream's advantages in encryption and governance.
+A benchmarks page for cerbi.io comparing CerbiStream, Serilog, NLog, log4net, and Microsoft.Extensions.Logging using **real providers and real sinks** (console → null writer, file, async where supported), plus Cerbi governance overhead on Serilog and MEL.
 
 **GitHub Repo Link:** https://github.com/Zeroshi/CerbiStream.BenchmarkTests
 
@@ -11,9 +13,9 @@ A comprehensive benchmarks page for cerbi.io showcasing CerbiStream performance 
 
 These benchmark commands intentionally separate full performance runs from pull request smoke validation:
 
-- Running `dotnet run --project Cerbi-Benchmark-Tests/Cerbi-Benchmark-Tests.csproj --configuration Release` with no BenchmarkDotNet arguments executes the complete `PopularLoggerBenchmarks` suite. This preserves existing non-interactive full-run scripts and reproduction commands.
+- Running `dotnet run --project Cerbi-Benchmark-Tests/Cerbi-Benchmark-Tests.csproj --configuration Release` with no BenchmarkDotNet arguments executes the complete `RealSinkBenchmarks` suite.
 - Passing BenchmarkDotNet CLI arguments, such as `--filter`, runs only the selected benchmark set requested by the caller. Use this for targeted diagnostics and benchmark discovery checks.
-- Pull request CI uses an explicit filtered Dry job for `MS_Log_Plain` only. It proves restore, Release build, benchmark discovery, execution, and artifact generation without running the full long suite on every PR.
+- Pull request CI uses an explicit filtered Dry job for `S1_MEL_Console` only. It proves restore, Release build, benchmark discovery, execution, and artifact generation without running the full long suite on every PR.
 - PR smoke results must not be published as performance claims or copied into the website metrics. Dry smoke output is validation evidence only.
 - Official published numbers require a dedicated full benchmark run with the complete suite, stable hardware/runtime conditions, and archived BenchmarkDotNet results.
 
@@ -25,18 +27,18 @@ These benchmark commands intentionally separate full performance runs from pull 
 **Performance Benchmarks**
 
 ### Subheadline
-CerbiStream 1.1.88 vs Serilog, NLog, log4net, MS Logging on .NET 9
+CerbiStream (pinned NuGet, currently 2.0.x) vs Serilog, NLog, log4net, MS Logging on .NET 9 — real sinks
 
 ### Description
-Independent benchmarks prove CerbiStream matches industry-standard loggers on plain logging while delivering 4x faster encryption and 8x faster PII redaction—with governance features competitors don't have.
+Independent real-sink benchmarks measure format + write cost for each library, plus the added cost of Cerbi governance when wrapping Serilog or MEL. Plain CerbiStream is not claimed to match competitors at ~60 ns; governance is not claimed to be free.
 
 ### Stats Row (4 cards)
 | Metric | Value | Label |
 |--------|-------|-------|
-| 65 | Benchmarks Executed | |
-| 66ns | Plain Logging (parity) | |
-| 4x | Faster Encryption | |
-| 8x | Faster PII Redaction | |
+| (from results/) | Benchmarks executed | Real providers + sinks |
+| (from results/) | Console path means | No no-op parity claim |
+| (from results/) | Governance delta | Over inner Serilog/MEL |
+| Honest | Caveats in README | Shared VM, indicative |
 
 ### CTA Button
 "View Full Results on GitHub" → https://github.com/Zeroshi/CerbiStream.BenchmarkTests

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>CerbiBenchmark.RealSinkBenchmarks-20261207-211517</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+Intel Xeon Processor 2.40GHz, 1 CPU, 4 logical and 4 physical cores
+.NET SDK 9.0.321
+  [Host]     : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v4
+  Job-YFEFPZ : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code>IterationCount=10  WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                       </th><th>Categories</th><th>Mean </th><th>Error</th><th>StdDev</th><th>Min  </th><th>Max  </th><th>Median</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>S1_MEL_Console</td><td>1-Console</td><td>617.0 ns</td><td>18.99 ns</td><td>9.93 ns</td><td>596.0 ns</td><td>628.3 ns</td><td>617.8 ns</td><td>1.00</td><td>0.02</td><td>0.0324</td><td>0.0019</td><td>0.0019</td><td>312 B</td><td>1.00</td>
+</tr><tr><td>S1_Serilog_Console</td><td>1-Console</td><td>656.5 ns</td><td>14.63 ns</td><td>8.71 ns</td><td>646.3 ns</td><td>672.7 ns</td><td>654.8 ns</td><td>1.06</td><td>0.02</td><td>0.1373</td><td>-</td><td>-</td><td>1432 B</td><td>4.59</td>
+</tr><tr><td>S1_Serilog_AsyncConsole</td><td>1-Console</td><td>1,028.6 ns</td><td>41.11 ns</td><td>27.19 ns</td><td>991.9 ns</td><td>1,077.3 ns</td><td>1,021.1 ns</td><td>1.67</td><td>0.05</td><td>0.1392</td><td>0.0019</td><td>-</td><td>1432 B</td><td>4.59</td>
+</tr><tr><td>S1_NLog_Console</td><td>1-Console</td><td>413.1 ns</td><td>8.85 ns</td><td>5.85 ns</td><td>403.5 ns</td><td>423.4 ns</td><td>412.3 ns</td><td>0.67</td><td>0.01</td><td>0.0424</td><td>0.0010</td><td>0.0010</td><td>419 B</td><td>1.34</td>
+</tr><tr><td>S1_NLog_AsyncConsole</td><td>1-Console</td><td>304.9 ns</td><td>14.70 ns</td><td>9.72 ns</td><td>288.3 ns</td><td>318.4 ns</td><td>301.7 ns</td><td>0.49</td><td>0.02</td><td>0.0191</td><td>0.0129</td><td>-</td><td>416 B</td><td>1.33</td>
+</tr><tr><td>S1_Log4Net_Console</td><td>1-Console</td><td>601.3 ns</td><td>19.83 ns</td><td>13.12 ns</td><td>579.2 ns</td><td>617.9 ns</td><td>603.0 ns</td><td>0.97</td><td>0.03</td><td>0.0763</td><td>-</td><td>-</td><td>597 B</td><td>1.91</td>
+</tr><tr><td>S1_Log4Net_AsyncConsole</td><td>1-Console</td><td>19,482.7 ns</td><td>3,236.26 ns</td><td>2,140.59 ns</td><td>17,515.8 ns</td><td>23,037.6 ns</td><td>18,660.8 ns</td><td>31.58</td><td>3.35</td><td>1.7090</td><td>0.1221</td><td>-</td><td>17542 B</td><td>56.22</td>
+</tr><tr><td>S1_CerbiStream_Plain</td><td>1-Console</td><td>1,412.4 ns</td><td>63.98 ns</td><td>38.07 ns</td><td>1,366.4 ns</td><td>1,490.8 ns</td><td>1,408.3 ns</td><td>2.29</td><td>0.07</td><td>0.1659</td><td>-</td><td>-</td><td>1704 B</td><td>5.46</td>
+</tr><tr><td>S1_CerbiStream_Lean</td><td>1-Console</td><td>175.9 ns</td><td>4.36 ns</td><td>2.88 ns</td><td>172.4 ns</td><td>180.2 ns</td><td>175.2 ns</td><td>0.29</td><td>0.01</td><td>0.0296</td><td>-</td><td>-</td><td>304 B</td><td>0.97</td>
+</tr><tr><td>S1_CerbiStream_Production</td><td>1-Console</td><td>171.4 ns</td><td>4.18 ns</td><td>2.77 ns</td><td>164.2 ns</td><td>173.6 ns</td><td>172.1 ns</td><td>0.28</td><td>0.01</td><td>0.0296</td><td>-</td><td>-</td><td>304 B</td><td>0.97</td>
+</tr><tr><td>S1_CerbiStream_AsyncConsole</td><td>1-Console</td><td>1,390.0 ns</td><td>50.98 ns</td><td>33.72 ns</td><td>1,359.2 ns</td><td>1,441.3 ns</td><td>1,373.5 ns</td><td>2.25</td><td>0.06</td><td>0.1678</td><td>-</td><td>-</td><td>1704 B</td><td>5.46</td>
+</tr><tr><td>S2_Serilog_File</td><td>2-File</td><td>1,184.9 ns</td><td>23.12 ns</td><td>15.29 ns</td><td>1,168.4 ns</td><td>1,209.6 ns</td><td>1,181.5 ns</td><td>?</td><td>?</td><td>0.0610</td><td>0.0019</td><td>0.0019</td><td>5088 B</td><td>?</td>
+</tr><tr><td>S2_Serilog_AsyncFile</td><td>2-File</td><td>598.7 ns</td><td>30.60 ns</td><td>20.24 ns</td><td>563.6 ns</td><td>626.7 ns</td><td>595.7 ns</td><td>?</td><td>?</td><td>0.0305</td><td>0.0267</td><td>-</td><td>649 B</td><td>?</td>
+</tr><tr><td>S2_NLog_File</td><td>2-File</td><td>974.9 ns</td><td>47.41 ns</td><td>31.36 ns</td><td>924.0 ns</td><td>1,028.1 ns</td><td>975.7 ns</td><td>?</td><td>?</td><td>0.0553</td><td>0.0019</td><td>0.0019</td><td>419 B</td><td>?</td>
+</tr><tr><td>S2_NLog_AsyncFile</td><td>2-File</td><td>297.5 ns</td><td>21.49 ns</td><td>14.22 ns</td><td>281.1 ns</td><td>325.4 ns</td><td>294.1 ns</td><td>?</td><td>?</td><td>0.0186</td><td>0.0153</td><td>-</td><td>418 B</td><td>?</td>
+</tr><tr><td>S2_Log4Net_File</td><td>2-File</td><td>1,638.0 ns</td><td>79.39 ns</td><td>52.51 ns</td><td>1,558.9 ns</td><td>1,707.7 ns</td><td>1,640.3 ns</td><td>?</td><td>?</td><td>0.0381</td><td>-</td><td>-</td><td>440 B</td><td>?</td>
+</tr><tr><td>S2_Log4Net_AsyncFile</td><td>2-File</td><td>19,594.9 ns</td><td>450.16 ns</td><td>297.75 ns</td><td>19,183.9 ns</td><td>20,122.2 ns</td><td>19,515.0 ns</td><td>?</td><td>?</td><td>1.7090</td><td>0.1221</td><td>-</td><td>17385 B</td><td>?</td>
+</tr><tr><td>S2_CerbiStream_FileFallback</td><td>2-File</td><td>3,778.9 ns</td><td>324.67 ns</td><td>214.75 ns</td><td>3,556.6 ns</td><td>4,239.1 ns</td><td>3,729.7 ns</td><td>?</td><td>?</td><td>0.1183</td><td>-</td><td>-</td><td>1232 B</td><td>?</td>
+</tr><tr><td>S3_SerilogFile_NoGovernance</td><td>3-Governance</td><td>1,172.9 ns</td><td>25.02 ns</td><td>14.89 ns</td><td>1,146.6 ns</td><td>1,196.0 ns</td><td>1,173.5 ns</td><td>?</td><td>?</td><td>0.0629</td><td>0.0019</td><td>0.0019</td><td>-</td><td>?</td>
+</tr><tr><td>S3_CerbiGov_SerilogFile_NoViolation</td><td>3-Governance</td><td>7,749.5 ns</td><td>429.13 ns</td><td>283.84 ns</td><td>7,376.7 ns</td><td>8,162.9 ns</td><td>7,765.8 ns</td><td>?</td><td>?</td><td>0.6638</td><td>-</td><td>-</td><td>5096 B</td><td>?</td>
+</tr><tr><td>S3_CerbiGov_SerilogFile_PiiRedacted</td><td>3-Governance</td><td>9,397.8 ns</td><td>978.16 ns</td><td>646.99 ns</td><td>8,450.9 ns</td><td>10,131.9 ns</td><td>9,524.8 ns</td><td>?</td><td>?</td><td>0.7324</td><td>-</td><td>-</td><td>7544 B</td><td>?</td>
+</tr><tr><td>S3_MELConsole_NoGovernance</td><td>3-Governance</td><td>674.2 ns</td><td>41.70 ns</td><td>24.82 ns</td><td>631.9 ns</td><td>708.7 ns</td><td>677.4 ns</td><td>?</td><td>?</td><td>0.0324</td><td>0.0019</td><td>0.0019</td><td>312 B</td><td>?</td>
+</tr><tr><td>S3_CerbiGov_MELConsole_NoViolation</td><td>3-Governance</td><td>7,285.4 ns</td><td>196.96 ns</td><td>117.21 ns</td><td>7,091.1 ns</td><td>7,447.8 ns</td><td>7,312.6 ns</td><td>?</td><td>?</td><td>0.4272</td><td>0.0153</td><td>0.0153</td><td>3218 B</td><td>?</td>
+</tr><tr><td>S3_CerbiGov_MELConsole_PiiRedacted</td><td>3-Governance</td><td>8,202.7 ns</td><td>203.26 ns</td><td>134.45 ns</td><td>8,063.7 ns</td><td>8,457.0 ns</td><td>8,170.4 ns</td><td>?</td><td>?</td><td>0.5798</td><td>-</td><td>-</td><td>5896 B</td><td>?</td>
+</tr></tbody></table>
+</body>
+</html>
